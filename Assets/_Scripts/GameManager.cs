@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Player jugador;
     [SerializeField] private Enemigo enemigo;
+    [SerializeField] private UnityEngine.UI.Button[] botonesAtaque;
 
 
 
@@ -39,7 +40,8 @@ public class GameManager : MonoBehaviour
     public void AtaqueNormal()
     {
         if (estadoActual != EstadoCombate.TurnoJugador) return;
-
+        
+        ActivarBotones(false);
         jugador.AcerDanio(enemigo);
         jugador.AnimarAtaque();
         Debug.Log("Jugador atacó. Vida enemigo: " + enemigo.GetVida());
@@ -50,6 +52,7 @@ public class GameManager : MonoBehaviour
     {
         if (estadoActual != EstadoCombate.TurnoJugador) return;
 
+        ActivarBotones(false);
         ReducirCoolDownsJugador();
         Habilidad espadazo = jugador.GetHabilidad(0);
         Debug.Log("Vida enemigo tras espadazo: " + enemigo.GetVida());
@@ -68,6 +71,7 @@ public class GameManager : MonoBehaviour
     {
         if (estadoActual != EstadoCombate.TurnoJugador) return;
 
+        ActivarBotones(false);
         ReducirCoolDownsJugador();
         Habilidad puñetazo = jugador.GetHabilidad(1);
         Debug.Log("Vida enemigo tras puñetazo: " + enemigo.GetVida());
@@ -90,10 +94,12 @@ public class GameManager : MonoBehaviour
 
     public void ataqueEnemigo()
     {
+        ReducirCoolDownsEnemigo();
         enemigo.GenerarHabilidadAleatoria(jugador);
         enemigo.AnimarAtaque();
         Debug.Log("Enemigo atacó. Vida jugador: " + jugador.GetVida());
         estadoActual = EstadoCombate.TurnoJugador;
+        ActivarBotones(true);
     }
 
     void ReducirCoolDownsJugador()
@@ -101,6 +107,25 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < 2; i++)
         {
             jugador.GetHabilidad(i).ReducirCoolDown();
+        }
+    }
+
+    void ReducirCoolDownsEnemigo()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            enemigo.GetHabilidad(i).ReducirCoolDown();
+        }
+    }
+
+    void ActivarBotones(bool activo)
+    {
+        if (botonesAtaque != null)
+        {
+            foreach (var btn in botonesAtaque)
+            {
+                if (btn != null) btn.interactable = activo;
+            }
         }
     }
 

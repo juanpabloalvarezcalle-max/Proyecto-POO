@@ -55,6 +55,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
         {
             Movement mov = jugador.GetComponent<Movement>();
             if (mov != null) mov.enabled = false;
+            
+            PlayerMovement pm = jugador.GetComponent<PlayerMovement>();
+            if (pm != null)
+            {
+                pm.enabled = false;
+            }
+
+            Rigidbody2D rb = jugador.GetComponent<Rigidbody2D>();
+            if (rb != null) rb.linearVelocity = Vector2.zero;
         }
 
         lineIndex = 0;
@@ -78,6 +87,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
         {
             Movement mov = jugador.GetComponent<Movement>();
             if (mov != null) mov.enabled = true;
+
+            PlayerMovement pm = jugador.GetComponent<PlayerMovement>();
+            if (pm != null) pm.enabled = true;
         }
 
         if (cargarEscenaAlTerminar)

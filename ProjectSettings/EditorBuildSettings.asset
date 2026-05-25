@@ -6,11 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/EscenaNivel2.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/RAMA VALEN.unity
+    guid: d36524fa6edba4133bd9ac8c8ae085e2
+  - enabled: 1
+    path: Assets/Scenes/wompoo.unity
+    guid: 121324745c57941228c03fbae779199f
+  - enabled: 1
+    path: Assets/Scenes/EscenaPrincipal.unity
+    guid: fbe68f59c65bd0d4ca08378d9b4e3fbf
   - enabled: 1
     path: Assets/Scenes/Escena de Combate 1.unity
     guid: ced6d95de4d0d43f182b58732d0d6402
+  - enabled: 1
+    path: Assets/Scenes/EscenaNivel2.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/Pantalla muerte.unity
     guid: c57864c78530c48c5a5b7a2cba40d02d

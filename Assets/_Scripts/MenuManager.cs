@@ -8,7 +8,12 @@ public class MenuManager : MonoBehaviour
  
     public void Jugar()
     {
-        SceneManager.LoadScene("EscenaPrincipal");
+        // Limpiar cualquier posición guardada de peleas anteriores para iniciar en el punto por defecto
+        PlayerPrefs.DeleteKey("PlayerPosX");
+        PlayerPrefs.DeleteKey("PlayerPosY");
+        PlayerPrefs.Save();
+
+        SceneManager.LoadScene("wompoo");
     }
 
     public void Opciones()

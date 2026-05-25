@@ -44,7 +44,7 @@ public class MusicManager : MonoBehaviour
     {
         AudioClip clipDeseado = null;
 
-        if (scene.name == "EscenaPrincipal")
+        if (scene.name == "EscenaPrincipal" || scene.name == "wompoo")
         {
             clipDeseado = musicaEscenaPrincipal;
         }
