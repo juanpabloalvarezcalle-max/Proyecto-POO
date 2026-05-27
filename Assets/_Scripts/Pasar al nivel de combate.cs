@@ -18,11 +18,7 @@ public class PasarAlNivelDeCombate : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-<<<<<<< Updated upstream
             jugadorEnRango = true;
-=======
-            jugadorEnRango = true;  
->>>>>>> Stashed changes
         }
     }
 
