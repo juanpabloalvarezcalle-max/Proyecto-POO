@@ -18,7 +18,7 @@ public class PasarAlNivelDeCombate : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            jugadorEnRango = true;
+            jugadorEnRango = true; 
         }
     }
 
