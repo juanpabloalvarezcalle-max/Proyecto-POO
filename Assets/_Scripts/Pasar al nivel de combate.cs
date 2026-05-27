@@ -4,14 +4,14 @@ using System.Collections.Generic;
 
 public class PasarAlNivelDeCombate : MonoBehaviour
 {
-    
 
-    
+
+
     private bool jugadorEnRango = false;
 
     void Start()
     {
-       
+
     }
 
     void OnTriggerEnter2D(Collider2D collision)
