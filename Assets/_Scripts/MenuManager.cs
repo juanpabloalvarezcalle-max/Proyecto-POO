@@ -49,7 +49,7 @@ public class MenuManager : MonoBehaviour
     {
         panelOpciones.SetActive(false);
         panelControles.SetActive(false);
-        panelNiveles.SetActive(false);
+        panelNiveles.SetActive(false); 
         panelVolumen.SetActive(false);
     }
 
