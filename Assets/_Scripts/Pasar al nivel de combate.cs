@@ -11,7 +11,7 @@ public class PasarAlNivelDeCombate : MonoBehaviour
 
     void Start()
     {
-
+        
     }
 
     void OnTriggerEnter2D(Collider2D collision)
